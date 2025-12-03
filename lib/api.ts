@@ -1,11 +1,12 @@
 import type {MenuItem, Restaurant, User} from './types';
 
-// Export API_URL so client pages can reuse the same backend base URL
-export const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
+export const API_URL = process.env.NEXT_BASE_API_URL
 
 // --- Server-side helpers (used from server components) ---
 export async function fetchRestaurants(): Promise<Restaurant[]> {
-    const res = await fetch(`${API_URL}/api/restaurants`, {cache: 'no-store'});
+    const res = await fetch(`${API_URL}/api/restaurants`, {
+        method: 'GET', cache: 'no-store'
+    });
     if (!res.ok) {
         const text = await res.text().catch(() => '');
         throw new Error(`Failed to fetch restaurants: ${res.status} ${text}`);
@@ -14,7 +15,7 @@ export async function fetchRestaurants(): Promise<Restaurant[]> {
     return (data.restaurants || []) as Restaurant[];
 }
 
-export async function fetchRestaurantById(id: string | number): Promise<Restaurant | null> {
+export async function fetchRestaurantById(id: string): Promise<Restaurant | null> {
     const res = await fetch(`${API_URL}/api/restaurants/${id}`, {cache: 'no-store'});
     if (res.status === 404) return null;
     if (!res.ok) {
@@ -66,13 +67,17 @@ export function clearAuthStorage() {
         localStorage.removeItem('token');
         localStorage.removeItem('user');
         // notify other tabs
-        try { window.dispatchEvent(new Event('authChange')); } catch {}
-    } catch {}
+        try {
+            window.dispatchEvent(new Event('authChange'));
+        } catch {
+        }
+    } catch {
+    }
 }
 
 // Small wrapper for client fetches that automatically attaches Authorization header when token exists
 export async function authFetch(input: string, init?: RequestInit) {
-    const headers: Record<string, string> = { 'Content-Type': 'application/json', ...(init && (init.headers as Record<string,string> || {})) };
+    const headers: Record<string, string> = {'Content-Type': 'application/json', ...(init && (init.headers as Record<string, string> || {}))};
     const token = getToken();
     if (token) headers['Authorization'] = `Bearer ${token}`;
     return fetch(input, {...init, headers});
@@ -80,23 +85,29 @@ export async function authFetch(input: string, init?: RequestInit) {
 
 // login/signup helpers
 export async function login(email: string, password: string) {
-    const res = await fetch(`${API_URL}/api/auth/login`, {
+    const res = await fetch(`/api/auth/login`, {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({email, password}),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error((data as Record<string, unknown>)?.['error'] as string || `Login failed (${res.status})`);
-    return data as {token?: string, user?: User, [k:string]: unknown};
+    return data as { token?: string, user?: User, [k: string]: unknown };
 }
 
-export async function signup(payload: {email:string,password:string,name?:string,phone?:string,role?:string}) {
-    const res = await fetch(`${API_URL}/api/auth/signup`, {
+export async function signup(payload: {
+    email: string,
+    password: string,
+    name?: string,
+    phone?: string,
+    role?: string
+}) {
+    const res = await fetch(`/api/auth/signup`, {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify(payload),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error((data as Record<string, unknown>)?.['error'] as string || `Signup failed (${res.status})`);
-    return data as {token?: string, user?: User, [k:string]: unknown};
+    return data as { token?: string, user?: User, [k: string]: unknown };
 }

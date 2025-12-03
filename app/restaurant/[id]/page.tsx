@@ -10,7 +10,7 @@ import {ArrowLeft, MapPin, Phone, Star} from 'lucide-react';
 import {Button} from "@/components/ui/button";
 
 type Props = {
-    params: { id: string | number } | Promise<{ id: string | number }>;
+    params: { id: string | number } | Promise<{id: string | number}>;
 };
 
 function formatDateSafe(value: string | undefined | null) {

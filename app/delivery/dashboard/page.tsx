@@ -1,8 +1,8 @@
 'use client';
-import React, { useEffect, useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { API_URL, authFetch } from '@/lib/api';
+import React, {useEffect, useState} from 'react';
+import {Card, CardContent, CardHeader, CardTitle} from '@/components/ui/card';
+import {Button} from '@/components/ui/button';
+import {authFetch} from '@/lib/api';
 
 // Raw delivery row shape returned by backend function (best-effort)
 type RawDeliveryRow = {
@@ -54,7 +54,7 @@ export default function DeliveryDashboard() {
             setError(null);
             try {
                 // Use backend API_URL so the request goes to the Express API (not Next's /api)
-                const res = await authFetch(`${API_URL}/api/deliveries/my`, { method: 'GET', cache: 'no-store' });
+                const res = await authFetch(`/api/deliveries/my`, {method: 'GET', cache: 'no-store'});
                 if (!res.ok) {
                     const text = await res.text().catch(() => '');
                     throw new Error(`Server returned ${res.status} ${text}`);
@@ -124,17 +124,17 @@ export default function DeliveryDashboard() {
 
     // Optimistic mark-as-delivered
     async function markAsDelivered(deliveryId: string | number) {
-        setActionLoading(prev => ({ ...prev, [deliveryId]: true }));
+        setActionLoading(prev => ({...prev, [deliveryId]: true}));
         // Optimistic update (use same casing as backend: 'Delivered')
-        const previous = orders.map(o => ({ ...o }));
-        setOrders(prev => prev.map(o => (o.deliveryId === deliveryId ? { ...o, status: 'Delivered' } : o)));
+        const previous = orders.map(o => ({...o}));
+        setOrders(prev => prev.map(o => (o.deliveryId === deliveryId ? {...o, status: 'Delivered'} : o)));
 
         try {
             // Call backend endpoint that updates status (PUT /:id/status)
             // Backend expects capitalized 'Delivered' in some places; send the same.
-            const res = await authFetch(`${API_URL}/api/deliveries/${deliveryId}/status`, {
+            const res = await authFetch(`/api/deliveries/${deliveryId}/status`, {
                 method: 'PUT',
-                body: JSON.stringify({ status: 'Delivered' })
+                body: JSON.stringify({status: 'Delivered'})
             });
             if (!res.ok) {
                 const text = await res.text().catch(() => '');
@@ -148,7 +148,7 @@ export default function DeliveryDashboard() {
             // revert optimistic update
             setOrders(previous);
         } finally {
-            setActionLoading(prev => ({ ...prev, [deliveryId]: false }));
+            setActionLoading(prev => ({...prev, [deliveryId]: false}));
         }
     }
 

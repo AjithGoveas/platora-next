@@ -31,7 +31,7 @@ export default function RootLayout({
         <body
             className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
         >
-        <ThemeProvider attribute="class" defaultTheme="system">
+        <ThemeProvider attribute="class" defaultTheme="light">
             <NavBar/>
             <main className="page-max min-h-[70vh] px-4 py-8">
                 {children}

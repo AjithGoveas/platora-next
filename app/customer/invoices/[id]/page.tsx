@@ -5,7 +5,7 @@ import {useParams} from 'next/navigation'
 import {Card, CardContent, CardHeader, CardTitle} from '@/components/ui/card'
 import {Button} from '@/components/ui/button'
 import {formatDate, getErrorMessage, pick} from '@/lib/utils'
-import {API_URL, authFetch, getToken} from '@/lib/api'
+import {authFetch, getToken} from '@/lib/api'
 import * as ordersLib from '@/lib/orders'
 import type {ClientOrder, Delivery as DeliveryType, Order, OrderItem} from '@/types'
 import Link from "next/link";
@@ -61,7 +61,7 @@ export default function InvoicePage() {
             try {
                 const token = getToken()
                 if (token) {
-                    const res = await authFetch(`${API_URL}/api/payments/invoice/${id}`, {cache: 'no-store'})
+                    const res = await authFetch(`/api/payments/invoice/${id}`, {cache: 'no-store'})
                     if (res.ok) {
                         const data = await res.json().catch(() => ({}))
                         // backend should return: { invoice, order, items, delivery }
@@ -189,7 +189,7 @@ export default function InvoicePage() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <section className="md:col-span-2">
                         <BillingDetails
-                            customerName={customerName ?? (clientOrder ? clientOrder.id : 'Customer')}
+                            customerName={customerName ?? (clientOrder ? String(clientOrder.id) : 'Customer')}
                             customerPhone={customerPhone}
                             paymentMode={paymentMode}
                             invoice={invoice}
@@ -201,18 +201,18 @@ export default function InvoicePage() {
                         />
 
                         <InvoiceItems
-                          items={items}
-                          subtotal={subtotal ?? 0}
-                          tax={tax ?? 0}
-                          total={total ?? 0}
-                          getItemName={getItemName}
-                          getItemQty={getItemQty}
-                          getItemUnit={getItemUnit}
+                            items={items}
+                            subtotal={subtotal ?? 0}
+                            tax={tax ?? 0}
+                            total={total ?? 0}
+                            getItemName={getItemName}
+                            getItemQty={getItemQty}
+                            getItemUnit={getItemUnit}
                         />
                     </section>
 
                     <aside>
-                        <InvoiceAside invoice={invoice} total={total ?? 0} />
+                        <InvoiceAside invoice={invoice} total={total ?? 0}/>
 
                         {clientOrder && clientOrder.assignedAgent && (
                             <Card className="mt-4">

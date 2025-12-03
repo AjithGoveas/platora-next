@@ -12,3 +12,10 @@ export type User = {
   created_at?: string | null
 }
 
+export interface AuthUser {
+    userId: string;
+    role: string;
+    iat: number;
+    exp: number;
+}
+

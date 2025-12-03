@@ -1,11 +1,13 @@
+"use client"
+
 import React from 'react';
 import CheckoutForm from '@/components/CheckoutForm';
-import {getCartSubtotal, loadCart} from '@/lib/cart';
-import {formatPrice} from '@/lib/utils';
+import { loadCart, getCartSubtotal } from '@/lib/cart';
+import { formatPrice } from '@/lib/utils';
 
-export default function CheckoutPage() {
+const CheckoutPage = () => {
     const cart = loadCart();
-    const subtotal = getCartSubtotal(cart);
+
     return (
         <div className="mt-24 px-4 md:px-8">
             <header className="mb-6">
@@ -15,7 +17,7 @@ export default function CheckoutPage() {
 
             <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                    <CheckoutForm/>
+                    <CheckoutForm />
                 </div>
                 <aside className="p-4 border rounded">
                     <h2 className="font-semibold mb-2">Order summary</h2>
@@ -30,12 +32,13 @@ export default function CheckoutPage() {
                     <div className="mt-4 border-t pt-3">
                         <div className="flex justify-between">
                             <div className="text-sm text-muted-foreground">Subtotal</div>
-                            <div>{formatPrice(subtotal)}</div>
+                            <div>{formatPrice(getCartSubtotal(cart))}</div>
                         </div>
                     </div>
                 </aside>
             </div>
         </div>
     );
-}
+};
 
+export default CheckoutPage;

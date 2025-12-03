@@ -31,7 +31,8 @@ export default async function RestaurantsList() {
                             <CardTitle>No restaurants found</CardTitle>
                         </CardHeader>
                         <CardContent>
-                            <p className="text-sm text-muted-foreground">We could not find any restaurants right now.</p>
+                            <p className="text-sm text-muted-foreground">We could not find any restaurants right
+                                now.</p>
                             <div className="mt-4">
                                 <Link href="/" className="inline-block">
                                     <Button>Back to home</Button>

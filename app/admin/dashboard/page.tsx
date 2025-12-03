@@ -1,9 +1,9 @@
 import React from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import {Card, CardContent, CardHeader, CardTitle} from '@/components/ui/card';
+import {Button} from '@/components/ui/button';
 import Link from 'next/link';
-import { Progress } from '@/components/ui/progress';
-import { Separator } from '@/components/ui/separator';
+import {Progress} from '@/components/ui/progress';
+import {Separator} from '@/components/ui/separator';
 
 export default function AdminDashboard() {
     return (
@@ -65,13 +65,13 @@ export default function AdminDashboard() {
                         <div className="space-y-6">
                             <div>
                                 <p className="text-sm text-gray-600">Active Users</p>
-                                <Progress value={85} className="mt-2" />
+                                <Progress value={85} className="mt-2"/>
                                 <p className="text-xs text-gray-500 mt-1">85% of user activity goal</p>
                             </div>
-                            <Separator />
+                            <Separator/>
                             <div>
                                 <p className="text-sm text-gray-600">Monthly Revenue</p>
-                                <Progress value={60} className="mt-2" />
+                                <Progress value={60} className="mt-2"/>
                                 <p className="text-xs text-gray-500 mt-1">60% of revenue target</p>
                             </div>
                         </div>

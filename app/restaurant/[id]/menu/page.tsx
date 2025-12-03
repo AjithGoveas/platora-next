@@ -5,7 +5,7 @@ import {Button} from '@/components/ui/button';
 import {Card, CardContent, CardHeader, CardTitle} from '@/components/ui/card';
 import {Input} from '@/components/ui/input';
 import {Textarea} from '@/components/ui/textarea';
-import {API_URL, authFetch} from '@/lib/api';
+import {authFetch} from '@/lib/api';
 import type {MenuItem} from '@/types';
 import Link from 'next/link';
 import {useParams} from 'next/navigation';
@@ -42,7 +42,7 @@ export default function MenuPage() {
             setLoading(true);
             setError(null);
             try {
-                const res = await fetch(`${API_URL}/api/menu/restaurant/${id}`);
+                const res = await fetch(`/api/menu/restaurant/${id}`);
                 if (!res.ok) {
                     const text = await res.text().catch(() => '');
                     setError(`Failed to load menu: ${res.status} ${text}`);
@@ -94,12 +94,12 @@ export default function MenuPage() {
         try {
             let res: Response;
             if (editingId) {
-                res = await authFetch(`${API_URL}/api/menu/${editingId}`, {
+                res = await authFetch(`/api/menu/${editingId}`, {
                     method: 'PUT',
                     body: JSON.stringify(payload),
                 });
             } else {
-                res = await authFetch(`${API_URL}/api/menu`, {
+                res = await authFetch(`/api/menu`, {
                     method: 'POST',
                     body: JSON.stringify(payload),
                 });
@@ -142,7 +142,7 @@ export default function MenuPage() {
         setError(null);
         setDeletingId(itemId);
         try {
-            const res = await authFetch(`${API_URL}/api/menu/${itemId}`, {method: 'DELETE'});
+            const res = await authFetch(`/api/menu/${itemId}`, {method: 'DELETE'});
             const body = await res.json().catch(() => ({}));
             if (!res.ok) {
                 const msg = (body && (body.error || body.message)) || 'Failed to delete item';

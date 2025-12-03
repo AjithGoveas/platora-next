@@ -1,5 +1,8 @@
 // Grouped order-related types
 
+import {Address} from "@/types/address";
+import {DeliveryAgent} from "@/types/deliveries";
+
 export type OrderStatus =
   | 'Pending'
   | 'Preparing'
@@ -36,7 +39,7 @@ export type ClientOrderItem = {
 }
 
 export type ClientOrder = {
-  id: string
+  id: string | number
   items: ClientOrderItem[]
   subtotal: number
   tax: number
@@ -45,15 +48,8 @@ export type ClientOrder = {
   status?: OrderStatus | string
   metadata?: Record<string, unknown>
   // frontend additions
-  address?: {
-    fullName: string
-    street: string
-    city: string
-    postcode: string
-    phone?: string
-    notes?: string
-  }
-  assignedAgent?: { id: string | number; name: string; phone?: string | null }
+  address?: Address | null
+  assignedAgent?: DeliveryAgent | null
 }
 
 // Server-specific shapes (when backend returns combined rows)

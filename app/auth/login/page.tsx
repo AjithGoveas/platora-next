@@ -43,8 +43,12 @@ export default function LoginPage() {
             const userObj = data.user || null;
             try {
                 localStorage.setItem('user', JSON.stringify(userObj));
-                try { window.dispatchEvent(new Event('authChange')); } catch {}
-            } catch {}
+                try {
+                    window.dispatchEvent(new Event('authChange'));
+                } catch {
+                }
+            } catch {
+            }
 
             const userRole = data.user?.role || role;
             toast.success("Logged in successfully!");

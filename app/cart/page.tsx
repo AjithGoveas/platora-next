@@ -7,7 +7,6 @@ import {formatPrice} from '@/lib/utils';
 import Link from 'next/link';
 import {useEffect, useMemo, useState} from 'react';
 import {toast} from 'sonner';
-import CheckoutButton from '@/components/CheckoutButton';
 
 export default function CartPage() {
     const [cart, setCart] = useState<CartItem[]>([]);
@@ -183,7 +182,10 @@ export default function CartPage() {
                     >
                         Clear cart
                     </Button>
-                    <CheckoutButton/>
+                    {/*<CheckoutButton/>*/}
+                    <Button asChild>
+                        <Link href={"/checkout"}>Checkout</Link>
+                    </Button>
                 </div>
             </div>
 
